@@ -82,6 +82,13 @@ nav {
     text-align: center;
 }
 
+/* Kart fiyatı (Hafta 8) */
+.fiyat {
+    color: #a12d56;
+    font-weight: bold;
+    font-size: 18px;
+}
+
 figure {
     margin: 0;
 }
