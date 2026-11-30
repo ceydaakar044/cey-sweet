@@ -4,67 +4,212 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>İletişim | Cey Sweet</title>
+    <link rel="icon" type="image/png" href="images/favicon.png">
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
     <header class="container">
-        <div class="logo">
-            <h1>Cey Sweet</h1>
-            <p>Her gün <strong>taze</strong> ve <em>el yapımı</em> tatlılar.</p>
-        </div>
+        <h1 class="logo">
+            <a href="index.html">
+                <img src="images/logo-yatay.png" alt="Cey Sweet - Her gün taze ve el yapımı tatlılar" width="350" height="100">
+            </a>
+        </h1>
         <nav>
             <a href="index.html">Ana Sayfa</a>
             <a href="hakkimda.html">Hakkımızda</a>
-            <a href="iletisim.html">İletişim</a>
+            <a aria-current="page" href="iletisim.html">İletişim</a>
+            <a href="sepet.html">Sepetim (<span id="sepet-sayaci">0</span>)</a>
         </nav>
     </header>
 
     <main class="container">
-        <h2>İletişim</h2>
-        <p>Sipariş ve sorularınız için bize ulaşın.</p>
-        <p>E-posta: <a href="mailto:ceysweet@gmail.com">ceysweet@gmail.com</a></p>
-
-        <section id="saatler">
-            <h2>Çalışma Saatlerimiz</h2>
-            <table>
-                <caption>Çalışma Saatleri</caption>
-                <thead>
-                    <tr><th>Gün</th><th>Saat</th></tr>
-                </thead>
-                <tbody>
-                    <tr><td>Hafta içi</td><td>09:00–21:00</td></tr>
-                    <tr><td>Hafta sonu</td><td>10:00–22:00</td></tr>
-                </tbody>
-            </table>
+        <!-- Sayfa başlığı -->
+        <section class="sayfa-giris">
+            <img src="images/logo-ana.png" alt="Cey Sweet logosu: kirazlı cupcake" width="200" height="165">
+            <h2 class="sayfa-baslik">İletişim</h2>
+            <p>Sorularınız, siparişleriniz ve özel talepleriniz için bize ulaşın.</p>
+            <p class="kalp-ayrac" aria-hidden="true">♡</p>
         </section>
 
-        <section id="form">
-            <h2>Bize Yazın</h2>
-            <form>
-                <label for="ad">Ad Soyad *</label>
-                <input type="text" id="ad" name="ad" required>
+        <div class="iletisim-duzen">
+            <!-- 1. sütun: iletişim bilgileri -->
+            <section id="bilgiler" class="iletisim-bilgi" aria-label="İletişim bilgileri">
+                <div class="bilgi-kartlar">
+                    <article class="bilgi-kart">
+                        <span class="bilgi-simge">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6-5.5-6-11a6 6 0 0 1 12 0c0 5.5-6 11-6 11z"/><circle cx="12" cy="10" r="2.2"/></svg>
+                        </span>
+                        <h3>Adres</h3>
+                        <p>Kadıköy / İstanbul</p>
+                    </article>
 
-                <label for="eposta">E-posta *</label>
-                <input type="email" id="eposta" name="eposta"
-                       placeholder="ad@ornek.com" required>
+                    <article class="bilgi-kart">
+                        <span class="bilgi-simge">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h3l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 4 5a2 2 0 0 1 2-2z"/></svg>
+                        </span>
+                        <h3>Telefon</h3>
+                        <p><a href="tel:+902124444444" class="tek-satir">+90 212 444 44 44</a></p>
+                    </article>
 
-                <label for="tatli">Tatlı seçimi</label>
-                <select id="tatli" name="tatli">
-                    <option value="profiterol">Profiterol</option>
-                    <option value="cupcake">Çikolatalı Cupcake</option>
-                    <option value="kruvasan">Kruvasan</option>
-                </select>
+                    <article class="bilgi-kart">
+                        <span class="bilgi-simge">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+                        </span>
+                        <h3>E-posta</h3>
+                        <p><a href="mailto:ceysweet@gmail.com">ceysweet@gmail.com</a></p>
+                    </article>
 
-                <label for="mesaj">Mesaj</label>
-                <textarea id="mesaj" name="mesaj" rows="4"></textarea>
+                    <article class="bilgi-kart">
+                        <span class="bilgi-simge">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+                        </span>
+                        <h3>Çalışma Saatleri</h3>
+                        <p>Hafta içi<br><strong class="tek-satir">09:00 – 19:00</strong></p>
+                        <p>Cumartesi – Pazar<br><strong class="tek-satir">09:00 – 18:00</strong></p>
+                    </article>
+                </div>
 
-                <button type="submit">Gönder</button>
-            </form>
-        </section>
+                <p class="sosyal-baslik">Bize sosyal medyada da ulaşın</p>
+                <div class="sosyal">
+                    <a href="https://www.instagram.com/" target="_blank" rel="noopener">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg>
+                        Instagram
+                    </a>
+                    <a href="https://wa.me/902124444444" target="_blank" rel="noopener">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-4A8 8 0 1 1 8 18.7z"/><path d="M9 9c0 3 3 6 6 6l1-1.5-2-1-1 1a4 4 0 0 1-2.5-2.5l1-1-1-2z"/></svg>
+                        WhatsApp
+                    </a>
+                    <a href="mailto:ceysweet@gmail.com">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+                        E-posta
+                    </a>
+                </div>
+            </section>
+
+            <!-- 2. sütun: form -->
+            <section id="form" class="iletisim-form">
+                <h2 class="form-baslik">Bize Mesaj Gönderin</h2>
+                <p class="form-aciklama">Size en kısa sürede dönüş yapacağız.</p>
+                <!-- novalidate: tarayıcının kendi uyarısı yerine JavaScript doğrulaması çalışır -->
+                <form id="iletisim-formu" novalidate>
+                    <label for="ad">Ad Soyad *</label>
+                    <input type="text" id="ad" name="ad" placeholder="Adınızı ve soyadınızı girin" required>
+
+                    <label for="eposta">E-posta *</label>
+                    <input type="email" id="eposta" name="eposta" placeholder="E-posta adresinizi girin" required>
+
+                    <label for="telefon">Telefon</label>
+                    <input type="tel" id="telefon" name="telefon" placeholder="Telefon numaranızı girin">
+
+                    <label for="mesaj">Mesajınız * (en az 10 karakter)</label>
+                    <textarea id="mesaj" name="mesaj" rows="4" placeholder="Mesajınızı buraya yazın..." required></textarea>
+
+                    <button type="submit">Gönder</button>
+                </form>
+                <!-- Doğrulama sonucu burada gösterilir -->
+                <div id="form-mesaj" class="form-mesaj"></div>
+            </section>
+
+            <!-- 3. sütun: görsel -->
+            <figure class="iletisim-gorsel">
+                <img src="images/magnolia.jpg" alt="Bardakta kat kat krema, bisküvi ve çilekli magnolia" width="800" height="1000" loading="lazy">
+            </figure>
+        </div>
     </main>
 
-    <footer class="container">
-        <p>© 2026 Cey Sweet</p>
+    <footer class="site-footer">
+        <!-- Üstte fiyonklu ayraç -->
+        <div class="footer-ayrac" aria-hidden="true">
+            <svg viewBox="0 0 64 40"><path d="M32 20c-6-10-20-14-22-6s14 8 22 6zM32 20c6-10 20-14 22-6s-14 8-22 6zM32 20l-8 16M32 20l8 16"/><circle cx="32" cy="20" r="3"/></svg>
+        </div>
+
+        <div class="container footer-izgara">
+            <!-- Marka -->
+            <div class="footer-marka">
+                <img src="images/logo-ana.png" alt="Cey Sweet logosu" width="200" height="165" loading="lazy">
+                <p class="footer-slogan">Her gün taze ve el yapımı tatlılar.</p>
+                <p>Sevgiyle hazırladığımız, taptaze ve el yapımı tatlılarımızla hayatınıza tat katıyoruz. ♡</p>
+            </div>
+
+            <!-- Hızlı linkler -->
+            <nav class="footer-kart" aria-label="Hızlı linkler">
+                <h2 class="footer-baslik">Hızlı Linkler</h2>
+                <ul class="footer-linkler">
+                    <li><a href="index.html">Ana Sayfa</a></li>
+                    <li><a href="hakkimda.html">Hakkımızda</a></li>
+                    <li><a href="index.html#menu">Tatlılarımız</a></li>
+                    <li><a href="iletisim.html">İletişim</a></li>
+                    <li><a href="sepet.html">Sepetim</a></li>
+                </ul>
+            </nav>
+
+            <!-- İletişim -->
+            <section class="footer-kart" aria-label="İletişim bilgileri">
+                <h2 class="footer-baslik">İletişim</h2>
+                <ul class="footer-bilgi">
+                    <li>
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6-5.5-6-11a6 6 0 0 1 12 0c0 5.5-6 11-6 11z"/><circle cx="12" cy="10" r="2.2"/></svg>
+                        <span>Kadıköy / İstanbul</span>
+                    </li>
+                    <li>
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h3l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 4 5a2 2 0 0 1 2-2z"/></svg>
+                        <a href="tel:+902124444444">+90 212 444 44 44</a>
+                    </li>
+                    <li>
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+                        <a href="mailto:ceysweet@gmail.com">ceysweet@gmail.com</a>
+                    </li>
+                </ul>
+            </section>
+
+            <!-- Çalışma saatleri -->
+            <section class="footer-kart" aria-label="Çalışma saatleri">
+                <h2 class="footer-baslik">Çalışma Saatleri</h2>
+                <ul class="footer-bilgi">
+                    <li>
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
+                        <span><strong>Hafta İçi</strong><br>Pazartesi – Cuma<br>09:00 – 19:00</span>
+                    </li>
+                    <li>
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M12 18s-3-1.8-3-3.6a1.5 1.5 0 0 1 3-.6 1.5 1.5 0 0 1 3 .6c0 1.8-3 3.6-3 3.6z"/></svg>
+                        <span><strong>Hafta Sonu</strong><br>Cumartesi – Pazar<br>09:00 – 18:00</span>
+                    </li>
+                </ul>
+            </section>
+
+            <!-- Bülten -->
+            <section class="footer-kart" aria-label="Bülten">
+                <h2 class="footer-baslik">Bülten</h2>
+                <p>Yeni tatlılarımızdan, özel kampanyalarımızdan ve etkinliklerimizden ilk sen haberdar ol!</p>
+                <form class="bulten-formu" novalidate>
+                    <label for="bulten-eposta" class="gizli-etiket">E-posta adresiniz</label>
+                    <input type="email" id="bulten-eposta" name="bulten-eposta" placeholder="E-posta adresiniz">
+                    <button type="submit">Abone Ol ›</button>
+                </form>
+                <p id="bulten-mesaj" class="bulten-mesaj" aria-live="polite"></p>
+
+                <div class="footer-sosyal">
+                    <a href="https://www.instagram.com/" target="_blank" rel="noopener">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg>
+                        Instagram
+                    </a>
+                    <a href="https://wa.me/902124444444" target="_blank" rel="noopener">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-4A8 8 0 1 1 8 18.7z"/><path d="M9 9c0 3 3 6 6 6l1-1.5-2-1-1 1a4 4 0 0 1-2.5-2.5l1-1-1-2z"/></svg>
+                        WhatsApp
+                    </a>
+                    <a href="mailto:ceysweet@gmail.com">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+                        E-posta
+                    </a>
+                </div>
+            </section>
+        </div>
+
+        <!-- Alt şerit -->
+        <div class="footer-alt">
+            <p><span aria-hidden="true">♡</span> © 2026 Cey Sweet. Tüm hakları saklıdır. <span aria-hidden="true">♡</span></p>
+        </div>
     </footer>
+    <script src="js/script.js"></script>
 </body>
 </html>

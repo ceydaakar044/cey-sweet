@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ürün | Cey Sweet</title>
+    <link rel="icon" type="image/png" href="images/favicon.png">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header class="container">
+        <h1 class="logo">
+            <a href="index.html">
+                <img src="images/logo-yatay.png" alt="Cey Sweet - Her gün taze ve el yapımı tatlılar" width="350" height="100">
+            </a>
+        </h1>
+        <nav>
+            <a href="index.html">Ana Sayfa</a>
+            <a href="hakkimda.html">Hakkımızda</a>
+            <a href="iletisim.html">İletişim</a>
+            <a href="sepet.html">Sepetim (<span id="sepet-sayaci">0</span>)</a>
+        </nav>
+    </header>
+
+    <main class="container">
+        <!-- Sayfa içeriği JavaScript ile adresteki ?urun=... değerine göre doldurulur -->
+        <article id="urun-detay" class="urun-detay">
+            <!-- Sol: görsel ve sayfa yolu -->
+            <div class="urun-gorsel-alani">
+                <nav class="sayfa-yolu" aria-label="Sayfa yolu">
+                    <a href="index.html">Ana Sayfa</a>
+                    <span aria-hidden="true">›</span>
+                    <a href="index.html#menu">Tatlılarımız</a>
+                    <span aria-hidden="true">›</span>
+                    <strong id="yol-urun">Tatlı</strong>
+                </nav>
+                <img id="urun-gorsel" src="" alt="" width="800" height="1000">
+            </div>
+
+            <!-- Orta: ad, açıklama, fiyat, içindekiler, alerjen -->
+            <div class="urun-bilgi">
+                <h2 id="urun-adi" class="urun-adi">Tatlı</h2>
+                <p id="urun-aciklama" class="urun-aciklama"></p>
+
+                <div class="urun-satin-al">
+                    <p id="urun-fiyat" class="urun-fiyat"></p>
+                    <button type="button" id="detay-sepete-ekle">Sepete Ekle</button>
+                </div>
+
+                <section class="detay-kutu">
+                    <h3>
+                        <span class="detay-simge">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11h18a9 9 0 0 1-18 0z"/><path d="M14 11l5-7"/></svg>
+                        </span>
+                        İçindekiler
+                    </h3>
+                    <p id="urun-icindekiler"></p>
+                </section>
+
+                <section class="detay-kutu alerjen-kutu">
+                    <h3>
+                        <span class="detay-simge">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l10 18H2z"/><path d="M12 10v4"/><circle cx="12" cy="17.5" r="0.6"/></svg>
+                        </span>
+                        Alerjen Uyarısı
+                    </h3>
+                    <p id="urun-alerjen"></p>
+                </section>
+            </div>
+
+            <!-- Sağ: besin değerleri ve saklama -->
+            <div class="urun-yan">
+                <section class="detay-kutu">
+                    <h3>
+                        <span class="detay-simge">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16"/><path d="M7 16v-4"/><path d="M11 16V8"/><path d="M15 16v-6"/><path d="M19 16V5"/></svg>
+                        </span>
+                        Besin Değerleri
+                    </h3>
+                    <p class="detay-not">1 porsiyon, ortalama</p>
+                    <table class="besin">
+                        <tbody id="besin-tablosu"></tbody>
+                    </table>
+                </section>
+
+                <section class="detay-kutu">
+                    <h3>
+                        <span class="detay-simge">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17a8 8 0 0 1 16 0z"/><path d="M2 17h20"/><path d="M12 6V4"/></svg>
+                        </span>
+                        Saklama Koşulları
+                    </h3>
+                    <p id="urun-saklama"></p>
+                </section>
+            </div>
+        </article>
+
+        <!-- Alt: dört özellik -->
+        <ul class="ozellikler urun-ozellikler">
+            <li>
+                <span class="ozellik-simge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19c0-8 5-13 14-14-1 9-6 14-14 14z"/><path d="M5 19c3-4 6-7 10-10"/></svg></span>
+                Taze Malzemeler
+            </li>
+            <li>
+                <span class="ozellik-simge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 14a4 4 0 1 1 2-7.5 4 4 0 0 1 6 0A4 4 0 1 1 17 14v5H7z"/><path d="M7 16h10"/></svg></span>
+                Usta Lezzetler
+            </li>
+            <li>
+                <span class="ozellik-simge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/></svg></span>
+                Günlük Üretim
+            </li>
+            <li>
+                <span class="ozellik-simge"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="9" width="18" height="12" rx="1"/><path d="M3 13h18"/><path d="M12 9v12"/><path d="M12 9c-2-4-6-4-6-1s6 1 6 1c2-4 6-4 6-1s-6 1-6 1"/></svg></span>
+                Özenli Paketleme
+            </li>
+        </ul>
+    </main>
+
+    <footer class="site-footer">
+        <!-- Üstte fiyonklu ayraç -->
+        <div class="footer-ayrac" aria-hidden="true">
+            <svg viewBox="0 0 64 40"><path d="M32 20c-6-10-20-14-22-6s14 8 22 6zM32 20c6-10 20-14 22-6s-14 8-22 6zM32 20l-8 16M32 20l8 16"/><circle cx="32" cy="20" r="3"/></svg>
+        </div>
+
+        <div class="container footer-izgara">
+            <!-- Marka -->
+            <div class="footer-marka">
+                <img src="images/logo-ana.png" alt="Cey Sweet logosu" width="200" height="165" loading="lazy">
+                <p class="footer-slogan">Her gün taze ve el yapımı tatlılar.</p>
+                <p>Sevgiyle hazırladığımız, taptaze ve el yapımı tatlılarımızla hayatınıza tat katıyoruz. ♡</p>
+            </div>
+
+            <!-- Hızlı linkler -->
+            <nav class="footer-kart" aria-label="Hızlı linkler">
+                <h2 class="footer-baslik">Hızlı Linkler</h2>
+                <ul class="footer-linkler">
+                    <li><a href="index.html">Ana Sayfa</a></li>
+                    <li><a href="hakkimda.html">Hakkımızda</a></li>
+                    <li><a href="index.html#menu">Tatlılarımız</a></li>
+                    <li><a href="iletisim.html">İletişim</a></li>
+                    <li><a href="sepet.html">Sepetim</a></li>
+                </ul>
+            </nav>
+
+            <!-- İletişim -->
+            <section class="footer-kart" aria-label="İletişim bilgileri">
+                <h2 class="footer-baslik">İletişim</h2>
+                <ul class="footer-bilgi">
+                    <li>
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6-5.5-6-11a6 6 0 0 1 12 0c0 5.5-6 11-6 11z"/><circle cx="12" cy="10" r="2.2"/></svg>
+                        <span>Kadıköy / İstanbul</span>
+                    </li>
+                    <li>
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h3l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 4 5a2 2 0 0 1 2-2z"/></svg>
+                        <a href="tel:+902124444444">+90 212 444 44 44</a>
+                    </li>
+                    <li>
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+                        <a href="mailto:ceysweet@gmail.com">ceysweet@gmail.com</a>
+                    </li>
+                </ul>
+            </section>
+
+            <!-- Çalışma saatleri -->
+            <section class="footer-kart" aria-label="Çalışma saatleri">
+                <h2 class="footer-baslik">Çalışma Saatleri</h2>
+                <ul class="footer-bilgi">
+                    <li>
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
+                        <span><strong>Hafta İçi</strong><br>Pazartesi – Cuma<br>09:00 – 19:00</span>
+                    </li>
+                    <li>
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M12 18s-3-1.8-3-3.6a1.5 1.5 0 0 1 3-.6 1.5 1.5 0 0 1 3 .6c0 1.8-3 3.6-3 3.6z"/></svg>
+                        <span><strong>Hafta Sonu</strong><br>Cumartesi – Pazar<br>09:00 – 18:00</span>
+                    </li>
+                </ul>
+            </section>
+
+            <!-- Bülten -->
+            <section class="footer-kart" aria-label="Bülten">
+                <h2 class="footer-baslik">Bülten</h2>
+                <p>Yeni tatlılarımızdan, özel kampanyalarımızdan ve etkinliklerimizden ilk sen haberdar ol!</p>
+                <form class="bulten-formu" novalidate>
+                    <label for="bulten-eposta" class="gizli-etiket">E-posta adresiniz</label>
+                    <input type="email" id="bulten-eposta" name="bulten-eposta" placeholder="E-posta adresiniz">
+                    <button type="submit">Abone Ol ›</button>
+                </form>
+                <p id="bulten-mesaj" class="bulten-mesaj" aria-live="polite"></p>
+
+                <div class="footer-sosyal">
+                    <a href="https://www.instagram.com/" target="_blank" rel="noopener">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg>
+                        Instagram
+                    </a>
+                    <a href="https://wa.me/902124444444" target="_blank" rel="noopener">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-4A8 8 0 1 1 8 18.7z"/><path d="M9 9c0 3 3 6 6 6l1-1.5-2-1-1 1a4 4 0 0 1-2.5-2.5l1-1-1-2z"/></svg>
+                        WhatsApp
+                    </a>
+                    <a href="mailto:ceysweet@gmail.com">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+                        E-posta
+                    </a>
+                </div>
+            </section>
+        </div>
+
+        <!-- Alt şerit -->
+        <div class="footer-alt">
+            <p><span aria-hidden="true">♡</span> © 2026 Cey Sweet. Tüm hakları saklıdır. <span aria-hidden="true">♡</span></p>
+        </div>
+    </footer>
+    <!-- "Sepete başarıyla eklendi" penceresi: başta gizli, JavaScript açar -->
+    <div id="eklendi-perdesi" class="perde gizli">
+        <div class="eklendi-kutusu" role="dialog" aria-modal="true" aria-labelledby="eklendi-baslik">
+            <button type="button" id="eklendi-kapat" class="kapat" aria-label="Kapat">×</button>
+            <p class="eklendi-onay">✓</p>
+            <h2 id="eklendi-baslik">Sepete başarıyla eklendi</h2>
+            <img id="eklendi-gorsel" src="" alt="" width="160" height="200">
+            <p id="eklendi-urun" class="eklendi-urun"></p>
+            <p id="eklendi-toplam"></p>
+            <div class="eklendi-dugmeler">
+                <button type="button" id="alisverise-devam" class="ikincil">Alışverişe devam et</button>
+                <a href="sepet.html" class="dugme">Sepete git</a>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
