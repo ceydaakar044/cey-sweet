@@ -494,18 +494,42 @@ function izRiskiTasiyorMu(kelime) {
     return IZ_ALERJENLERI.includes(kelime);
 }
 
-const alerjenDugmeleri = document.querySelectorAll(".alerjen");
-if (alerjenDugmeleri.length > 0) {
-    // Düğmeye tıklanınca seçili / seçili değil arasında geçiş yap
-    alerjenDugmeleri.forEach(d => {
+// Alerjen düğmesine tıklanınca seçili / seçili değil arasında geçiş yap
+// (ana sayfa ve profil sayfası ortak kullanır)
+function alerjenDugmeleriniHazirla(dugmeler) {
+    dugmeler.forEach(d => {
         d.addEventListener("click", () => {
             const seciliMi = d.getAttribute("aria-pressed") === "true";
             d.setAttribute("aria-pressed", String(!seciliMi));
         });
     });
+}
+
+// Profil bilgileri localStorage'da "ceyProfil" anahtarıyla nesne olarak saklanır
+function profiliYukle() {
+    return JSON.parse(localStorage.getItem("ceyProfil")) || null;
+}
+
+// Yalnızca ana sayfadaki alerji bölümünün düğmeleri (profil sayfasındakiler değil)
+const alerjenDugmeleri = document.querySelectorAll("#alerji .alerjen");
+if (alerjenDugmeleri.length > 0) {
+    alerjenDugmeleriniHazirla(alerjenDugmeleri);
 
     const filtreBilgi = document.getElementById("filtre-bilgi");
     const alerjiMesaj = document.getElementById("alerji-mesaj");
+
+    // Profilde kayıtlı alerjiler varsa düğmeleri otomatik seçili getir
+    const profil = profiliYukle();
+    if (profil && (profil.alerjiler.length > 0 || profil.diger !== "")) {
+        alerjenDugmeleri.forEach(d => {
+            if (profil.alerjiler.includes(d.dataset.alerjen)) {
+                d.setAttribute("aria-pressed", "true");
+            }
+        });
+        document.getElementById("alerjen-diger").value = profil.diger;
+        alerjiMesaj.className = "alerji-mesaj bilgi";
+        alerjiMesaj.textContent = `Merhaba ${profil.ad}, profilinizdeki alerjiler seçildi.`;
+    }
     const izBolumu = document.getElementById("iz-bolumu");
     const izKartlar = document.getElementById("iz-kartlar");
 
@@ -546,6 +570,7 @@ if (alerjenDugmeleri.length > 0) {
         });
 
         if (kelimeler.length === 0 && !laktozSecili) {
+            alerjiMesaj.className = "alerji-mesaj";
             alerjiMesaj.textContent = "Lütfen en az bir alerjen seçin ya da Diğer kutusuna yazın.";
             return;
         }
@@ -724,9 +749,166 @@ if (kuponFormu) {
         mesaj.textContent = `${uygulananKupon} uygulandı: %${KUPONLAR[uygulananKupon]} indirim.`;
     }
 
-    // Ödemeye Geç: ödeme sayfasına gider
+    // Alerji notu: kutu işaretlenince (change olayı) metin alanı açılır
+    const alerjiVar = document.getElementById("alerji-var");
+    const alerjiAlani = document.getElementById("alerji-alani");
+    const alerjiDetay = document.getElementById("alerji-detay");
+    const alerjiUyari = document.getElementById("alerji-uyari");
+
+    // Daha önce yazılmış alerji notu varsa geri yükle
+    alerjiDetay.value = localStorage.getItem("ceyAlerjiNotu") || "";
+    if (alerjiDetay.value !== "") {
+        alerjiVar.checked = true;
+        alerjiAlani.classList.remove("gizli");
+    }
+
+    alerjiVar.addEventListener("change", () => {
+        if (alerjiVar.checked) {
+            alerjiAlani.classList.remove("gizli");
+            alerjiDetay.focus();
+        } else {
+            alerjiAlani.classList.add("gizli");
+            alerjiDetay.value = "";
+            alerjiUyari.textContent = "";
+            localStorage.removeItem("ceyAlerjiNotu");
+        }
+    });
+
+    alerjiDetay.addEventListener("input", () => {
+        localStorage.setItem("ceyAlerjiNotu", alerjiDetay.value.trim());
+        alerjiUyari.textContent = "";
+    });
+
+    // Doğrulama: kutu işaretli ama alerji yazılmamışsa ödemeye geçilmez
+    function alerjiNotuGecerliMi() {
+        if (alerjiVar.checked && alerjiDetay.value.trim().length < 3) {
+            alerjiUyari.textContent = "Lütfen alerjinizi ya da hassasiyetinizi yazın (örn: fıstık, gluten).";
+            alerjiDetay.focus();
+            return false;
+        }
+        return true;
+    }
+
+    // Ödemeye Geç: alerji notu geçerliyse ödeme sayfasına gider
     document.getElementById("odemeye-gec").addEventListener("click", () => {
+        if (!alerjiNotuGecerliMi()) {
+            return;
+        }
         window.location.href = "odeme.html";
+    });
+}
+
+// ===== PROFİL SAYFASI (profil.html) =====
+// Bilgiler yalnızca bu tarayıcıda (localStorage) saklanır; kart bilgisi hiç kaydedilmez.
+const profilFormu = document.getElementById("profil-formu");
+if (profilFormu) {
+    const profilAlerjenler = profilFormu.querySelectorAll(".alerjen");
+    alerjenDugmeleriniHazirla(profilAlerjenler);
+
+    const adAlani = document.getElementById("profil-ad");
+    const soyadAlani = document.getElementById("profil-soyad");
+    const yasAlani = document.getElementById("profil-yas");
+    const digerAlani = document.getElementById("profil-diger");
+    const adresAlani = document.getElementById("profil-adres");
+    const sonuc = document.getElementById("profil-sonuc");
+
+    // Kayıtlı profil varsa formu doldur
+    const kayitli = profiliYukle();
+    if (kayitli) {
+        adAlani.value = kayitli.ad;
+        soyadAlani.value = kayitli.soyad;
+        yasAlani.value = kayitli.yas;
+        digerAlani.value = kayitli.diger;
+        adresAlani.value = kayitli.adres;
+        profilAlerjenler.forEach(d => {
+            d.setAttribute("aria-pressed", String(kayitli.alerjiler.includes(d.dataset.alerjen)));
+        });
+    }
+
+    // Form doğrulama: hataları bir diziye toplar
+    function profiliDogrula(ad, soyad, yas) {
+        const hatalar = [];
+        const harfDeseni = /^[a-zA-ZçğıöşüÇĞİÖŞÜ\s]+$/;
+        if (ad.length < 2) {
+            hatalar.push("Lütfen adınızı girin (en az 2 harf).");
+        } else if (!harfDeseni.test(ad)) {
+            hatalar.push("Ad yalnızca harflerden oluşmalı.");
+        }
+        if (soyad.length < 2) {
+            hatalar.push("Lütfen soyadınızı girin (en az 2 harf).");
+        } else if (!harfDeseni.test(soyad)) {
+            hatalar.push("Soyad yalnızca harflerden oluşmalı.");
+        }
+        // Yaş isteğe bağlı; yazıldıysa 1–120 arası tam sayı olmalı
+        if (yas !== "") {
+            const sayi = Number(yas);
+            if (!Number.isInteger(sayi) || sayi < 1 || sayi > 120) {
+                hatalar.push("Yaş 1 ile 120 arasında bir sayı olmalı.");
+            }
+        }
+        return hatalar;
+    }
+
+    profilFormu.addEventListener("submit", (olay) => {
+        olay.preventDefault();
+        const ad = adAlani.value.trim();
+        const soyad = soyadAlani.value.trim();
+        const yas = yasAlani.value.trim();
+
+        const hatalar = profiliDogrula(ad, soyad, yas);
+        if (hatalar.length > 0) {
+            sonuc.className = "form-mesaj hata";
+            sonuc.textContent = hatalar.join(" ");
+            return;
+        }
+
+        // Seçili alerjen düğmelerinin değerlerini diziye topla
+        const alerjiler = [];
+        profilAlerjenler.forEach(d => {
+            if (d.getAttribute("aria-pressed") === "true") {
+                alerjiler.push(d.dataset.alerjen);
+            }
+        });
+
+        // Profil nesnesi
+        const profil = {
+            ad: ad,
+            soyad: soyad,
+            yas: yas,
+            alerjiler: alerjiler,
+            diger: digerAlani.value.trim(),
+            adres: adresAlani.value.trim()
+        };
+        localStorage.setItem("ceyProfil", JSON.stringify(profil));
+
+        sonuc.className = "form-mesaj basarili";
+        sonuc.textContent = `Bilgileriniz kaydedildi, ${ad}! Alerjileriniz ana sayfadaki filtrede otomatik seçili gelecek.`;
+    });
+
+    // Konumumu Kullan: tarayıcının konum özelliği (izin ister)
+    const konumMesaj = document.getElementById("konum-mesaj");
+    document.getElementById("konum-kullan").addEventListener("click", () => {
+        if (!navigator.geolocation) {
+            konumMesaj.textContent = "Tarayıcınız konum özelliğini desteklemiyor.";
+            return;
+        }
+        konumMesaj.textContent = "Konumunuz alınıyor...";
+        navigator.geolocation.getCurrentPosition(
+            (konum) => {
+                const enlem = konum.coords.latitude.toFixed(4);
+                const boylam = konum.coords.longitude.toFixed(4);
+                konumMesaj.textContent = `Konumunuz alındı (${enlem}, ${boylam}). Kuryemizin bulabilmesi için açık adresinizi de yazın.`;
+            },
+            () => {
+                konumMesaj.textContent = "Konum izni verilmedi. Adresinizi elle yazabilirsiniz.";
+            }
+        );
+    });
+
+    // Yeni Kart Ekle: güvenlik nedeniyle kart bilgisi saklanmaz
+    document.getElementById("kart-ekle").addEventListener("click", () => {
+        document.getElementById("kart-mesaj").textContent =
+            "Güvenliğiniz için kart bilgileri kaydedilmez. Kartınızı ödeme sırasında girebilirsiniz.";
     });
 }
 
@@ -853,10 +1035,19 @@ if (odemeFormu) {
         // Başarılı: rastgele sipariş numarası, sepeti ve kuponu temizle
         const siparisNo = "CS" + Math.floor(10000 + Math.random() * 90000);
         const tutar = siparisTutarlari().genel;
+        // Alerji notu varsa onay ekranında belirt
+        const alerjiNotu = localStorage.getItem("ceyAlerjiNotu") || "";
+        const alerjiBilgi = document.getElementById("siparis-alerji");
+        if (alerjiNotu !== "") {
+            alerjiBilgi.textContent = `Alerji notunuz mutfağımıza iletildi: "${alerjiNotu}"`;
+            alerjiBilgi.classList.remove("gizli");
+        }
+
         sepet.length = 0;
         sepetiKaydet();
         localStorage.removeItem("ceyKupon");
         localStorage.removeItem("ceySiparisNotu");
+        localStorage.removeItem("ceyAlerjiNotu");
         uygulananKupon = "";
         sayaciGuncelle();
 

@@ -880,6 +880,58 @@ button.ikincil:hover {
     margin: 0;
 }
 
+/* Sepet: alerji uyarısı kutusu (sipariş notunun üstünde) */
+.alerji-notu {
+    margin-top: 16px;
+    padding: 12px 16px;
+    background-color: #fff8ec;
+    border: 1px dashed #e0a43a;
+    border-radius: 12px;
+}
+
+.alerji-onay {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: bold;
+    color: #8a5a00;
+    cursor: pointer;
+}
+
+.alerji-onay input {
+    width: 18px;
+    height: 18px;
+    margin: 0;
+    accent-color: #a12d56;
+}
+
+.alerji-alani {
+    margin-top: 10px;
+}
+
+.alerji-alani input {
+    margin: 0;
+}
+
+.alerji-uyari {
+    margin: 6px 0 0;
+    font-size: 14px;
+    color: #b71c1c;
+}
+
+.alerji-uyari:empty {
+    display: none;
+}
+
+/* Ödeme onay ekranındaki alerji bilgisi */
+.siparis-alerji {
+    background-color: #fff8ec;
+    border: 1px dashed #e0a43a;
+    border-radius: 12px;
+    padding: 10px 14px;
+    color: #6b4a1a;
+}
+
 /* Sipariş özeti */
 .siparis-ozeti .ozet-baslik {
     font-family: Georgia, "Times New Roman", serif;
@@ -1301,6 +1353,119 @@ button.ikincil:hover {
     font-size: 14px !important;
     min-height: 20px;
     margin: 0 0 8px;
+}
+
+/* Profilden otomatik seçim bilgisi: kırmızı değil yeşil */
+.alerji-mesaj.bilgi {
+    color: #2e7d32;
+}
+
+/* ===== Profil sayfası (profil.html) ===== */
+.profil-izgara {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+}
+
+.profil-kutu {
+    display: flex;
+    flex-direction: column;
+    background-color: #fff7f8;
+    border: 1px solid #f3bccb;
+    border-radius: 16px;
+    padding: 20px;
+}
+
+.profil-baslik {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: Georgia, "Times New Roman", serif;
+    font-style: italic;
+    font-size: 21px;
+    color: #a12d56;
+    margin: 0 0 12px;
+}
+
+.profil-baslik svg {
+    width: 22px;
+    height: 22px;
+    fill: none;
+    stroke: #a12d56;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.profil-kutu label {
+    font-weight: bold;
+    color: #7b1c3f;
+    margin: 6px 0 6px;
+}
+
+.profil-not {
+    font-size: 14px;
+    color: #6b3f4b;
+    margin: 0 0 12px;
+}
+
+.profil-not:empty {
+    display: none;
+}
+
+.profil-alerjenler {
+    margin-bottom: 8px;
+}
+
+.profil-dugme {
+    width: 100%;
+    margin: 4px 0 10px;
+}
+
+/* Örnek kart görünümü (gerçek kart bilgisi yok) */
+.ornek-kart {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 130px;
+    padding: 16px 20px;
+    margin-bottom: 12px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #a12d56, #7b1c3f);
+    color: white;
+    box-shadow: 0 8px 20px rgba(123, 28, 63, 0.25);
+}
+
+.kart-cip {
+    width: 30px;
+    height: 30px;
+    fill: none;
+    stroke: #f8d7df;
+    stroke-width: 1.5;
+}
+
+.kart-numara {
+    font-size: 20px;
+    letter-spacing: 2px;
+    margin: 10px 0;
+}
+
+.kart-alt {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    margin: 0;
+    opacity: 0.9;
+}
+
+.profil-kaydet {
+    margin-top: 22px;
+}
+
+.profil-gizlilik {
+    text-align: center;
+    font-size: 14px;
+    color: #6b3f4b;
 }
 
 .alerji-dugmeler {
@@ -2061,6 +2226,11 @@ button.ikincil:hover {
     }
     /* İletişim: her şey tek sütun; görsel en altta yatay */
     .iletisim-duzen {
+        grid-template-columns: 1fr;
+    }
+
+    /* Profil kutuları telefonda alt alta */
+    .profil-izgara {
         grid-template-columns: 1fr;
     }
 
