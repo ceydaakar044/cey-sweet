@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Cey Sweet</title>
     <link rel="icon" type="image/png" href="images/favicon.png">
-    <link rel="stylesheet" href="css/style.css?v=3">
+    <link rel="stylesheet" href="css/style.css?v=4">
 </head>
 <body>
     <header class="container">
@@ -109,6 +109,13 @@
                 <button type="button" id="filtre-kaldir" class="ikincil">Filtreyi kaldır ×</button>
             </div>
             <div class="kartlar" id="kartlar"></div>
+
+            <!-- İz riski: tarifinde alerjen yok ama aynı mutfakta hazırlanıyor (JS doldurur) -->
+            <div id="iz-bolumu" class="iz-bolumu gizli">
+                <h3 class="iz-baslik">⚠ İz Miktarda Risk Taşıyabilecek Tatlılar</h3>
+                <p class="iz-aciklama">Bu tatlıların tarifinde seçtiğiniz alerjen yoktur; ancak sert kabuklu yemişlerle aynı mutfakta hazırlandıkları için iz miktarda bulaşma olabilir. Ciddi alerjiniz varsa sipariş öncesi bizimle iletişime geçin.</p>
+                <div id="iz-kartlar" class="kartlar"></div>
+            </div>
         </section>
     </main>
 
@@ -206,6 +213,6 @@
         </div>
     </footer>
 
-    <script src="js/script.js?v=3"></script>
+    <script src="js/script.js?v=4"></script>
 </body>
 </html>

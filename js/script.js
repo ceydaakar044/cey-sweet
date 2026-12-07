@@ -232,15 +232,22 @@ function toplamAdet(liste) {
 
 // ===== Ürün kartı (ana sayfa) =====
 // Kartın görünümü style.css'teki .kartlar (Grid) ve .kart kurallarından gelir
-function kartOlustur(u) {
+// izRiskli = true ise kartın üstüne "İz riski" etiketi eklenir (alerji filtresi)
+function kartOlustur(u, izRiskli = false) {
     // Görsel varsa ekle, yoksa boş bırak (görsel kartın en üstünde)
     let gorselHtml = "";
     if (u.gorsel !== "") {
         gorselHtml = `<img src="${u.gorsel}" alt="${u.alt}" width="800" height="1000" loading="lazy">`;
     }
 
+    let etiket = "";
+    if (izRiskli) {
+        etiket = `<span class="iz-etiket">⚠ İz riski</span>`;
+    }
+
     return `
         <article class="kart">
+            ${etiket}
             ${gorselHtml}
             <h3>${u.ad}</h3>
             <p>${u.aciklama}</p>
@@ -479,6 +486,14 @@ function alerjenIceriyorMu(urun, kelime) {
     return metin.includes(kelime);
 }
 
+// İz riski: tüm tatlılarımız sert kabuklu yemişlerle AYNI MUTFAKTA hazırlanır (bkz. IZ_UYARISI).
+// Bu alerjenlerden biri seçilirse, tarifinde olmasa bile bulaşma (iz) riski vardır.
+const IZ_ALERJENLERI = ["fındık", "ceviz", "fıstı", "badem"];
+
+function izRiskiTasiyorMu(kelime) {
+    return IZ_ALERJENLERI.includes(kelime);
+}
+
 const alerjenDugmeleri = document.querySelectorAll(".alerjen");
 if (alerjenDugmeleri.length > 0) {
     // Düğmeye tıklanınca seçili / seçili değil arasında geçiş yap
@@ -491,10 +506,13 @@ if (alerjenDugmeleri.length > 0) {
 
     const filtreBilgi = document.getElementById("filtre-bilgi");
     const alerjiMesaj = document.getElementById("alerji-mesaj");
+    const izBolumu = document.getElementById("iz-bolumu");
+    const izKartlar = document.getElementById("iz-kartlar");
 
     function filtreyiKaldir() {
         kartlariGoster(urunler);
         filtreBilgi.classList.add("gizli");
+        izBolumu.classList.add("gizli");
     }
 
     document.getElementById("uygun-goster").addEventListener("click", () => {
@@ -533,18 +551,36 @@ if (alerjenDugmeleri.length > 0) {
         }
         alerjiMesaj.textContent = "";
 
-        // filter + some: seçilen kelimelerin HİÇBİRİNİ içermeyen tatlılar kalır
-        const uygunlar = urunler.filter(u => !kelimeler.some(k => alerjenIceriyorMu(u, k)));
+        // 1. adım (filter + some): tarifinde seçilen kelimelerin HİÇBİRİ olmayan tatlılar
+        const icermeyenler = urunler.filter(u => !kelimeler.some(k => alerjenIceriyorMu(u, k)));
+        // 2. adım: bunları ikiye ayır. Seçilenlerden biri iz riski taşıyorsa
+        // (aynı mutfak), tarifte olmasa da bulaşma olabilir
+        const izRiskiVar = kelimeler.some(k => izRiskiTasiyorMu(k));
+        let uygunlar = icermeyenler;
+        let izRiskliOlanlar = [];
+        if (izRiskiVar) {
+            uygunlar = [];
+            izRiskliOlanlar = icermeyenler;
+        }
 
         kartlariGoster(uygunlar);
+        // İz riskli tatlılar altta ayrı bölümde, etiketli kartlarla
+        izKartlar.innerHTML = "";
+        izRiskliOlanlar.forEach(u => {
+            izKartlar.innerHTML += kartOlustur(u, true);
+        });
+        izBolumu.classList.toggle("gizli", izRiskliOlanlar.length === 0);
+
         filtreBilgi.classList.remove("gizli");
         let metin = "";
-        if (kelimeler.length > 0 && uygunlar.length === 0) {
+        if (kelimeler.length > 0 && icermeyenler.length === 0) {
             metin = `${adlar.join(", ")} içermeyen tatlımız şu an yok. Lütfen bizimle iletişime geçin.`;
+        } else if (kelimeler.length > 0 && uygunlar.length === 0) {
+            metin = `Tarifinde ${adlar.join(", ")} olmayan ${izRiskliOlanlar.length} tatlı var; ancak aynı mutfakta hazırlandıkları için iz riski taşırlar. Aşağıda ayrıca listelendi.`;
         } else if (kelimeler.length > 0) {
             metin = `${adlar.join(", ")} içermeyen ${uygunlar.length} tatlı bulundu.`;
         }
-        if (laktozSecili && uygunlar.length > 0) {
+        if (laktozSecili && icermeyenler.length > 0) {
             metin += " Sizin için laktozsuz süt kullanacağız.";
             if (kelimeler.length === 0) {
                 metin = "Sizin için laktozsuz süt kullanacağız. Tüm tatlılarımızı laktozsuz hazırlayabiliriz.";
