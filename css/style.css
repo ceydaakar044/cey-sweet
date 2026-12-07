@@ -1863,9 +1863,42 @@ button.ikincil:hover {
         width: 24px;
     }
 
-    .kartlar,
     .favori-kartlar {
         grid-template-columns: 1fr;
+    }
+
+    /* Telefonda tatlılar yan yana 2 sütun: daha az kaydırma */
+    .kartlar {
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+    }
+
+    #menu.vitrin {
+        padding-left: 12px;
+        padding-right: 12px;
+    }
+
+    .kart {
+        padding: 8px 8px 14px;
+    }
+
+    .kart h3 {
+        font-size: 17px;
+        margin: 10px 0 4px;
+    }
+
+    .kart p {
+        font-size: 13px;
+        line-height: 1.4;
+    }
+
+    .kart .fiyat {
+        font-size: 16px;
+    }
+
+    .kart .urun-incele {
+        padding: 8px 14px;
+        font-size: 14px;
     }
 
     .logo img {
