@@ -2032,7 +2032,8 @@ button.ikincil:hover {
     }
 
     .iletisim-gorsel img {
-        height: 280px;
+        height: 180px;
+        object-position: center 60%;   /* bardağın orta kısmı görünsün */
     }
 
     .sayfa-giris .sayfa-baslik {
