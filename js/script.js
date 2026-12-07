@@ -355,8 +355,8 @@ function sepettenCikar(sira) {
 
 // ===== Sipariş özeti: teslimat ve indirim kuponu =====
 const TESLIMAT_UCRETI = 50;
-// Şu an aktif kupon yok. Yeni kupon eklemek için: { "KOD": indirim yüzdesi }
-const KUPONLAR = {};
+// Kupon kodu: indirim yüzdesi. Yeni kupon eklemek için listeye "KOD": yüzde yaz
+const KUPONLAR = { "CEYCEY10": 10 };
 // Uygulanan kupon localStorage'da saklanır; ödeme sayfasında da geçerli olsun
 let uygulananKupon = localStorage.getItem("ceyKupon") || "";
 // Kayıtlı kupon artık listede yoksa temizle
